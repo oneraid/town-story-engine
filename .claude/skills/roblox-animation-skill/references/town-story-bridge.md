@@ -6,12 +6,12 @@ When `roblox-animation-skill` is used inside **Town Story Engine**, follow this 
 1. Save the episode bible, revised script, script critique, setting notes, stills, and camera breakdown (`decupagem`) inside `Project/<name>/preprod/`.
 2. **STOP and show the Stage 1 results (summary + file links) to the user for review and approval** before moving to Stage 2. Only proceed after the user confirms or finishes revisions.
 
-## Stage 2 — Voice Over (VO) & Word Timings
+## Stage 2 — Voice Over (VO), Word Timings & Review Checkpoint (MANDATORY)
 1. Create the project and write the approved spoken narration into `Project/<name>/script.txt`:
    - `python make_video.py new <name> --script Project/<name>/preprod/script.txt` (or `--text "..."`)
 2. Generate narration audio and word timings (`audio/vo.wav` + `timings.json`) first so exact shot durations and pacing are locked before 3D work:
    - `python make_video.py voice <name> --target <sec>` (or place custom recording at `Project/<name>/audio/vo_raw.mp3` first).
-3. Ask the user to listen to `Project/<name>/audio/vo.wav` and confirm the pacing/tone before building 3D scenes.
+3. **STOP and show the Stage 2 results (clickable path to `Project/<name>/audio/vo.wav`, total duration, word count/pacing, and `timings.json`) to the user so they can listen, check, and approve** before moving to Stage 3 (3D assets). Only proceed after the user confirms or requests VO adjustments.
 
 ## Stage 3 — 3D Assets (Characters & Sets)
 1. **Characters:** Check available characters in `avatars_classic/previews/` (`python make_video.py cast`). If the script needs a character not in the cast, create it with `new_character.py` and generate its preview (`python tools/avatar_previews.py --missing`).

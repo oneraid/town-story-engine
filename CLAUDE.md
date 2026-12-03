@@ -53,7 +53,7 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   enforces it.
 - **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.
 - If the user gives their own script, use it word for word unless they ask for changes.
-- **4-Stage Workflow (when starting from an idea/preprod):** (1) `preprod/` docs (`roblox-animation-skill`) → **stop and get user approval**, (2) `new` + `voice` (VO & `timings.json` first), (3) 3D assets (characters + new `setlib/` sets if needed), (4) `plan.json` → `check` → `preview` → `final`. See `.claude/skills/roblox-animation-skill/references/town-story-bridge.md`.
+- **4-Stage Workflow (when starting from an idea/preprod):** (1) `preprod/` docs (`roblox-animation-skill`) → **stop and get user approval**, (2) `new` + `voice` (`audio/vo.wav` & `timings.json`) → **stop and show results for user listening/approval**, (3) 3D assets (characters + new `setlib/` sets if needed), (4) `plan.json` → `check` → `preview` → `final`. See `.claude/skills/roblox-animation-skill/references/town-story-bridge.md`.
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 
 ## Map
