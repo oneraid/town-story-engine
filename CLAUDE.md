@@ -53,6 +53,7 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   enforces it.
 - **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.
 - If the user gives their own script, use it word for word unless they ask for changes.
+- **Story first (assets follow the script):** Never limit story ideas, characters, or locations to existing assets. Write the best script in Stage 1, then create any new characters (`new_character.py`) and new 3D sets (`bounce/render/setlib/`) in Stage 3 to match it.
 - **4-Stage Workflow (when starting from an idea/preprod):** (1) `preprod/` docs (`roblox-animation-skill`) → **stop and get user approval**, (2) `new` + `voice` (`audio/vo.wav` & `timings.json`) → **stop and show results for user listening/approval**, (3) 3D assets (characters, `setlib/` sets, props, building/grass/ground textures & sky/lighting) → **show summary**, (4) `plan.json` → `check` → `preview` → `final`. See `.claude/skills/roblox-animation-skill/references/town-story-bridge.md`.
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 

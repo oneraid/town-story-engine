@@ -3,8 +3,9 @@
 When `roblox-animation-skill` is used inside **Town Story Engine**, follow this 4-stage production workflow so every video moves cleanly from story to final MP4:
 
 ## Stage 1 — Pre-Production & Review Checkpoint (MANDATORY)
-1. Save the episode bible, revised script, script critique, setting notes, stills, and camera breakdown (`decupagem`) inside `Project/<name>/preprod/`.
-2. **STOP and show the Stage 1 results (summary + file links) to the user for review and approval** before moving to Stage 2. Only proceed after the user confirms or finishes revisions.
+1. **Story First (Do NOT limit ideas to existing assets):** Write the episode bible, script, setting notes, stills, and camera breakdown (`decupagem`) freely for the strongest story. **Characters, locations, and props must fit the script — never shrink or alter the script just to match existing avatars or sets.** Any new character or location will be built in Stage 3.
+2. Save all Stage 1 docs inside `Project/<name>/preprod/`.
+3. **STOP and show the Stage 1 results (summary + file links) to the user for review and approval** before moving to Stage 2. Only proceed after the user confirms or finishes revisions.
 
 ## Stage 2 — Voice Over (VO), Word Timings & Review Checkpoint (MANDATORY)
 1. Create the project and write the approved spoken narration into `Project/<name>/script.txt`:
