@@ -1,16 +1,24 @@
 # Town Story Engine Bridge
 
-When `roblox-animation-skill` is used inside **Town Story Engine**, connect its pre-production outputs directly to the `make_video.py` pipeline instead of stopping at manual Blender notes:
+When `roblox-animation-skill` is used inside **Town Story Engine**, follow this 4-stage production workflow so every video moves cleanly from story to final MP4:
 
-1. **Where to save pre-production docs & checkpoint (MANDATORY):**
-   Save the episode bible, script critique, setting notes, stills, and camera breakdown (`decupagem`) inside `Project/<name>/preprod/` so every project stays self-contained in `Project/<name>/`.
-   **STOP and show the Stage 1 results (summary + file paths/links) to the user for review and approval before moving to `make_video.py` (VO, `plan.json`, or rendering).** Only proceed after the user confirms or requests revisions.
-2. **Script -> `Project/<name>/script.txt`:**
-   After the **Critique** stage fixes plot/logic holes, write the approved spoken narration lines into `Project/<name>/script.txt` (or pass `--script` to `python make_video.py new <name>`), then run `python make_video.py voice <name> --target <sec>`.
-3. **Setting + Stills + Camera Direction -> `Project/<name>/plan.json`:**
-   Translate each shot in `decupagem` into a beat in `Project/<name>/plan.json` following `bounce/STORY_PIPELINE.md` and `bounce/tools/plan_story.py`:
-   - Pick available characters from `avatars_classic/` (`python make_video.py cast`) or create missing ones with `new_character.py`.
-   - Map locations to existing sets in `bounce/render/setlib/` / `sets.py` / `sets_school.py` **only if they truly match the script**. If the script calls for a new location that isn't built yet (e.g. rooftop, subway, cave, dock, courtroom, castle, etc.), **build a new reusable set** in `bounce/render/setlib/<name>.py` + `<name>.json` (with foreground/midground/background depth, textures, props, and `cutaway` walls for indoors) before staging `plan.json` — never force a scene onto a flat `baseplate`.
-   - Map framing/camera cues (`wide`, `medium`, `close`, `low`, `push-in`, `cut` motivation) to `plan.json` camera/place/do keys.
-4. **Validate & Render:**
-   Run `python make_video.py check <name>` until `0 problem(s)`, inspect `python make_video.py preview <name>` (`sheet_*.jpg`), then render final with `python make_video.py final <name>` -> `Project/<name>/out.mp4`.
+## Stage 1 — Pre-Production & Review Checkpoint (MANDATORY)
+1. Save the episode bible, revised script, script critique, setting notes, stills, and camera breakdown (`decupagem`) inside `Project/<name>/preprod/`.
+2. **STOP and show the Stage 1 results (summary + file links) to the user for review and approval** before moving to Stage 2. Only proceed after the user confirms or finishes revisions.
+
+## Stage 2 — Voice Over (VO) & Word Timings
+1. Create the project and write the approved spoken narration into `Project/<name>/script.txt`:
+   - `python make_video.py new <name> --script Project/<name>/preprod/script.txt` (or `--text "..."`)
+2. Generate narration audio and word timings (`audio/vo.wav` + `timings.json`) first so exact shot durations and pacing are locked before 3D work:
+   - `python make_video.py voice <name> --target <sec>` (or place custom recording at `Project/<name>/audio/vo_raw.mp3` first).
+3. Ask the user to listen to `Project/<name>/audio/vo.wav` and confirm the pacing/tone before building 3D scenes.
+
+## Stage 3 — 3D Assets (Characters & Sets)
+1. **Characters:** Check available characters in `avatars_classic/previews/` (`python make_video.py cast`). If the script needs a character not in the cast, create it with `new_character.py` and generate its preview (`python tools/avatar_previews.py --missing`).
+2. **3D Sets:** Map locations to existing sets in `bounce/render/setlib/` / `sets.py` / `sets_school.py` **only if they truly match the script**. If the script calls for a new location that isn't built yet (e.g. rooftop, subway, cave, dock, courtroom, castle, etc.), **build a new reusable 3D set** in `bounce/render/setlib/<name>.py` + `<name>.json` (with foreground/midground/background depth, textures, props, and `cutaway` walls for indoors) — never force a scene onto a flat `baseplate`.
+
+## Stage 4 — Staging, Check & Render
+1. Translate `decupagem` + `stills` into `Project/<name>/plan.json` aligned to `timings.json` (following `bounce/STORY_PIPELINE.md` and `bounce/tools/plan_story.py`).
+2. Run `python make_video.py check <name>` until `0 problem(s)`.
+3. Render preview (`python make_video.py preview <name>`) and inspect `sheet_*.jpg` visually.
+4. Render final 1080x1920 (`python make_video.py final <name>`) -> `Project/<name>/out.mp4`.
