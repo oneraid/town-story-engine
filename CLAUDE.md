@@ -1,4 +1,4 @@
-﻿# Town Story Engine: read this first
+# Town Story Engine: read this first
 
 This folder makes vertical "In this town..." Roblox-style story Shorts (about 30-150 s): blocky characters in real
 Roblox clothing, bouncy animation, a cut every second or two, one-word captions and a narrator. Blender draws the
@@ -48,7 +48,7 @@ python new_character.py ...                          make a character (see CHARA
 Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The main ones:
 
 - **Hook:** the rule is visible and something big moves in the first second.
-- **Places:** every line plays in the place it names; backgrounds have extras (`life`); no shot over 3 s.
+- **Places:** every line plays in the place it names; backgrounds have extras (`life`); no shot over 3 s. If the script names a place that is not in `bounce/render/setlib/` yet, build a new reusable 3D set there (`<name>.py` + `<name>.json`) instead of falling back to a flat `baseplate`.
 - **The picture shows what the line says:** every object, place and action a line names is on screen. `check`
   enforces it.
 - **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.

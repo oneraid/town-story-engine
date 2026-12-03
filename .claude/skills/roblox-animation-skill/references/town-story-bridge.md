@@ -9,7 +9,7 @@ When `roblox-animation-skill` is used inside **Town Story Engine**, connect its 
 3. **Setting + Stills + Camera Direction -> `Project/<name>/plan.json`:**
    Translate each shot in `decupagem` into a beat in `Project/<name>/plan.json` following `bounce/STORY_PIPELINE.md` and `bounce/tools/plan_story.py`:
    - Pick available characters from `avatars_classic/` (`python make_video.py cast`) or create missing ones with `new_character.py`.
-   - Map locations to sets in `bounce/render/setlib/` / `sets.py` / `sets_school.py`.
+   - Map locations to existing sets in `bounce/render/setlib/` / `sets.py` / `sets_school.py` **only if they truly match the script**. If the script calls for a new location that isn't built yet (e.g. rooftop, subway, cave, dock, courtroom, castle, etc.), **build a new reusable set** in `bounce/render/setlib/<name>.py` + `<name>.json` (with foreground/midground/background depth, textures, props, and `cutaway` walls for indoors) before staging `plan.json` — never force a scene onto a flat `baseplate`.
    - Map framing/camera cues (`wide`, `medium`, `close`, `low`, `push-in`, `cut` motivation) to `plan.json` camera/place/do keys.
 4. **Validate & Render:**
    Run `python make_video.py check <name>` until `0 problem(s)`, inspect `python make_video.py preview <name>` (`sheet_*.jpg`), then render final with `python make_video.py final <name>` -> `Project/<name>/out.mp4`.
