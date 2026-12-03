@@ -53,6 +53,7 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   enforces it.
 - **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.
 - If the user gives their own script, use it word for word unless they ask for changes.
+- **Stage 1 review checkpoint:** When running pre-production (`roblox-animation-skill` in `Project/<name>/preprod/`), always present the Stage 1 results to the user for approval before running `make_video.py` (voice, `plan.json`, or rendering).
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 
 ## Map

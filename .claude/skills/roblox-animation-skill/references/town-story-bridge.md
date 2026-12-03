@@ -2,8 +2,9 @@
 
 When `roblox-animation-skill` is used inside **Town Story Engine**, connect its pre-production outputs directly to the `make_video.py` pipeline instead of stopping at manual Blender notes:
 
-1. **Where to save pre-production docs:**
+1. **Where to save pre-production docs & checkpoint (MANDATORY):**
    Save the episode bible, script critique, setting notes, stills, and camera breakdown (`decupagem`) inside `Project/<name>/preprod/` so every project stays self-contained in `Project/<name>/`.
+   **STOP and show the Stage 1 results (summary + file paths/links) to the user for review and approval before moving to `make_video.py` (VO, `plan.json`, or rendering).** Only proceed after the user confirms or requests revisions.
 2. **Script -> `Project/<name>/script.txt`:**
    After the **Critique** stage fixes plot/logic holes, write the approved spoken narration lines into `Project/<name>/script.txt` (or pass `--script` to `python make_video.py new <name>`), then run `python make_video.py voice <name> --target <sec>`.
 3. **Setting + Stills + Camera Direction -> `Project/<name>/plan.json`:**
