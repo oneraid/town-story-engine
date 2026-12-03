@@ -14,11 +14,17 @@ When `roblox-animation-skill` is used inside **Town Story Engine**, follow this 
    - `python make_video.py voice <name> --target <sec>` (or place custom recording at `Project/<name>/audio/vo_raw.mp3` first).
 3. **STOP and show the Stage 2 results (clickable path to `Project/<name>/audio/vo.wav`, total duration, word count/pacing, and `timings.json`) to the user so they can listen, check, and approve** before moving to Stage 3 (3D assets). Only proceed after the user confirms or requests VO adjustments.
 
-## Stage 3 — 3D Assets: Characters, Sets, Props, Textures & Sky (Review Checkpoint)
-1. **Characters:** Check available characters in `avatars_classic/previews/` (`python make_video.py cast`). If the script needs a character not in the cast, create it with `new_character.py` and generate its preview (`python tools/avatar_previews.py --missing`).
-2. **3D Sets & Props:** Map locations to existing sets in `bounce/render/setlib/` / `sets.py` / `sets_school.py` **only if they truly match the script**. If the script calls for a new location or custom props not built yet, **build a reusable 3D set** in `bounce/render/setlib/<name>.py` + `<name>.json` (and reusable props in `bounce/render/proplib.py` if needed) with clear foreground/midground/background depth and `cutaway` walls for indoors — never force a scene onto a flat `baseplate`.
-3. **Textures, Materials & Sky/Atmosphere:** Ensure every new or updated set uses proper procedural/image textures and materials — building walls (brick, wood, concrete, trim), ground/nature (grass, dirt, cobblestone, sand, water, rock), props, and matching sky/lighting/haze (`sky`, `look`, `sun`, night/indoor fill lights) so the 3D world never looks flat.
-4. **Show Stage 3 summary (characters + preview paths, 3D sets, props, textures & sky/look) to the user** before proceeding to Stage 4 (`plan.json` & rendering).
+## Stage 3A — Characters & Cast Sheet (MANDATORY Review Checkpoint)
+1. **Reuse First, Build Only Missing:** Check existing characters in `avatars_classic/` (`python make_video.py cast`). **Do NOT recreate characters that already exist.** Only create new characters needed by the script using `new_character.py`.
+2. **Generate Project Cast Sheet:** Run:
+   - `python tools/avatar_previews.py --only <char1,char2,...> --sheet Project/<name>/cast_sheet.jpg`
+   (This renders previews only for any new/missing characters and combines every character used in this project into one labeled `cast_sheet.jpg`.)
+3. **STOP and show `Project/<name>/cast_sheet.jpg` (visually inspect/embed or link it) to the user for approval** before moving to Stage 3B (3D Sets). Only proceed after the user approves the cast.
+
+## Stage 3B — 3D Sets, Props, Textures & Sky (MANDATORY Review Checkpoint)
+1. **3D Sets & Props:** Map locations to existing sets in `bounce/render/setlib/` / `sets.py` / `sets_school.py` **only if they truly match the script**. If the script calls for a new location or custom props not built yet, **build a reusable 3D set** in `bounce/render/setlib/<name>.py` + `<name>.json` (and reusable props in `bounce/render/proplib.py` if needed) with clear foreground/midground/background depth and `cutaway` walls for indoors — never force a scene onto a flat `baseplate`.
+2. **Textures, Materials & Sky/Atmosphere:** Ensure every new or updated set uses proper procedural/image textures and materials — building walls (brick, wood, concrete, trim), ground/nature (grass, dirt, cobblestone, sand, water, rock), props, and matching sky/lighting/haze (`sky`, `look`, `sun`, night/indoor fill lights) so the 3D world never looks flat.
+3. **STOP and show the Stage 3B summary (3D sets, props, textures, sky/look, and preview renders if newly built) to the user for approval** before proceeding to Stage 4 (`plan.json` & rendering).
 
 ## Stage 4 — Staging, Check & Render
 1. Translate `decupagem` + `stills` into `Project/<name>/plan.json` aligned to `timings.json` (following `bounce/STORY_PIPELINE.md` and `bounce/tools/plan_story.py`).
