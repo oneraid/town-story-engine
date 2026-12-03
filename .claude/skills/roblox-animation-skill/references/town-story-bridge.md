@@ -1,0 +1,15 @@
+# Town Story Engine Bridge
+
+When `roblox-animation-skill` is used inside **Town Story Engine**, connect its pre-production outputs directly to the `make_video.py` pipeline instead of stopping at manual Blender notes:
+
+1. **Where to save pre-production docs:**
+   Save the episode bible, script critique, setting notes, stills, and camera breakdown (`decupagem`) inside `Project/<name>/preprod/` so every project stays self-contained in `Project/<name>/`.
+2. **Script -> `Project/<name>/script.txt`:**
+   After the **Critique** stage fixes plot/logic holes, write the approved spoken narration lines into `Project/<name>/script.txt` (or pass `--script` to `python make_video.py new <name>`), then run `python make_video.py voice <name> --target <sec>`.
+3. **Setting + Stills + Camera Direction -> `Project/<name>/plan.json`:**
+   Translate each shot in `decupagem` into a beat in `Project/<name>/plan.json` following `bounce/STORY_PIPELINE.md` and `bounce/tools/plan_story.py`:
+   - Pick available characters from `avatars_classic/` (`python make_video.py cast`) or create missing ones with `new_character.py`.
+   - Map locations to sets in `bounce/render/setlib/` / `sets.py` / `sets_school.py`.
+   - Map framing/camera cues (`wide`, `medium`, `close`, `low`, `push-in`, `cut` motivation) to `plan.json` camera/place/do keys.
+4. **Validate & Render:**
+   Run `python make_video.py check <name>` until `0 problem(s)`, inspect `python make_video.py preview <name>` (`sheet_*.jpg`), then render final with `python make_video.py final <name>` -> `Project/<name>/out.mp4`.
