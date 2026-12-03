@@ -26,8 +26,12 @@ When `roblox-animation-skill` is used inside **Town Story Engine**, follow this 
 2. **Textures, Materials & Sky/Atmosphere:** Ensure every new or updated set uses proper procedural/image textures and materials — building walls (brick, wood, concrete, trim), ground/nature (grass, dirt, cobblestone, sand, water, rock), props, and matching sky/lighting/haze (`sky`, `look`, `sun`, night/indoor fill lights) so the 3D world never looks flat.
 3. **STOP and show the Stage 3B summary (3D sets, props, textures, sky/look, and preview renders if newly built) to the user for approval** before proceeding to Stage 4 (`plan.json` & rendering).
 
-## Stage 4 — Staging, Check & Render
+## Stage 4A — Plan, Check & Storyboard Sheet (MANDATORY Review Checkpoint)
 1. Translate `decupagem` + `stills` into `Project/<name>/plan.json` aligned to `timings.json` (following `bounce/STORY_PIPELINE.md` and `bounce/tools/plan_story.py`).
 2. Run `python make_video.py check <name>` until `0 problem(s)`.
-3. Render preview (`python make_video.py preview <name>`) and inspect `sheet_*.jpg` visually.
-4. Render final 1080x1920 (`python make_video.py final <name>`) -> `Project/<name>/out.mp4`.
+3. Run `python make_video.py preview <name>` to generate the fast preview and storyboard contact sheets (`Project/<name>/sheet_01.jpg`, `sheet_02.jpg`, ...).
+4. **STOP, inspect `Project/<name>/sheet_*.jpg` yourself, and show the storyboard sheets to the user for approval** before running the slow full-resolution render. Only proceed after the user approves or requests shot/camera fixes.
+
+## Stage 4B — Final Render (1080x1920)
+1. After the storyboard sheets are approved, render final 1080x1920 (`python make_video.py final <name>`) -> `Project/<name>/out.mp4`.
+2. *(Optional)* If custom background music is added at `Project/<name>/audio/music.mp3`, run `python make_video.py post <name>` to remix without re-rendering 3D.
